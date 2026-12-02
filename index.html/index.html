@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI QTX SIGNAL PRO</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#0b1220;color:white;
+ font-family:Arial,sans-serif;padding:18px;
+}
+header{text-align:center;padding:20px 0}
+h1{color:#16e078;font-size:25px}
+.sub{color:#9ca3af;font-size:13px}
+.card{
+ background:#172337;padding:18px;
+ border-radius:14px;margin:15px 0;
+ border:1px solid #293950;
+}
+h3{color:#16e078;margin-top:0}
+select,button{
+ width:100%;padding:14px;margin:8px 0;
+ border-radius:9px;border:0;font-size:15px;
+}
+select{background:#26364d;color:white}
+button{background:#16b85c;color:white;font-weight:bold}
+.upload{
+ border:2px dashed #16b85c;
+ padding:25px;text-align:center;border-radius:12px;
+}
+#preview{width:100%;margin-top:15px;border-radius:10px;display:none}
+.signal{
+ text-align:center;padding:22px;
+ background:#101b2c;border-radius:12px;
+}
+.signal h2{font-size:27px;color:#facc15}
+small{color:#9ca3af}
+footer{text-align:center;color:#8290a4;padding:20px;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⚡ AI QTX SIGNAL PRO</h1>
+<div class="sub">SMART OTC MARKET ANALYZER</div>
+<div class="sub">BANGLADESH TIME UTC +6</div>
+</header>
+
+<div class="card">
+<h3>📊 MARKET SETTINGS</h3>
+
+<label>SELECT MARKET</label>
+<select id="market">
+<option>USD/ARS OTC</option>
+<option>EUR/USD OTC</option>
+<option>GBP/USD OTC</option>
+<option>USD/BDT OTC</option>
+</select>
+
+<label>TIME FRAME</label>
+<select id="timeframe">
+<option>1 Minute</option>
+<option>5 Minutes</option>
+</select>
+</div>
+
+<div class="card">
+<h3>📷 UPLOAD CHART SCREENSHOT</h3>
+<div class="upload">
+<input type="file" id="photo" accept="image/*">
+<p>Upload your Quotex chart image</p>
+<img id="preview">
+</div>
+</div>
+
+<div class="card">
+<h3>🧠 AI ANALYSIS</h3>
+<button onclick="analyze()">ANALYZE CHART</button>
+<div class="signal">
+<small>ANALYSIS STATUS</small>
+<h2 id="result">NO TRADE</h2>
+<p id="message">Upload a chart to begin.</p>
+</div>
+</div>
+
+<div class="card">
+<h3>⚙️ ANALYSIS RULES</h3>
+<p>⭐ One MTG</p>
+<p>⚠️ Avoid Doji candles</p>
+<p>🕯️ Avoid Big Candles</p>
+<p>📉 Avoid Big Wicks</p>
+<p>📊 Check previous 4-5 candles</p>
+</div>
+
+<footer>
+AI QTX SIGNAL PRO<br>
+Version 1.0 | Experimental
+</footer>
+
+<script>
+const photo=document.getElementById("photo");
+const preview=document.getElementById("preview");
+
+photo.addEventListener("change",function(){
+ if(this.files && this.files[0]){
+  preview.src=URL.createObjectURL(this.files[0]);
+  preview.style.display="block";
+  document.getElementById("message").innerText=
+  "Chart uploaded. AI engine is not connected yet.";
+ }
+});
+
+function analyze(){
+ if(!photo.files.length){
+  alert("Please upload a chart screenshot first.");
+  return;
+ }
+ document.getElementById("result").innerText="NO TRADE";
+ document.getElementById("message").innerText=
+ "Image received. Connect an AI vision engine to analyze candles. No prediction has been generated.";
+}
+</script>
+</body>
+</html>
